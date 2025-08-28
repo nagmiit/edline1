@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EdPro - الدورات الاحترافية</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4a6cfa;
+            --primary-dark: #3a5cea;
+            --primary-light: #a5b4fc;
+            --secondary: #0ea5e9;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --text: #1e293b;
+            --text-light: #64748b;
+            --background: #f8fafc;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", Tahoma, Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        /* شريط التنقل العلوي */
+        .top-nav {
+            background: white;
+            padding: 1rem 2rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .logo i {
+            color: var(--accent);
+        }
+        
+        .top-nav-menu {
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .top-nav-menu a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .top-nav-menu a:hover {
+            color: var(--primary);
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        .btn-telegram {
+            background: #0088cc;
+            color: white;
+        }
+        
+        .btn-telegram:hover {
+            background: #006699;
+        }
+        
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+        }
+        
+        .btn-whatsapp:hover {
+            background: #128C7E;
+        }
+        
+        /* المحتوى */
+        .content {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .hero-section h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero-section p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+        
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .search-section {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+        
+        .search-section h2 {
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+        }
+        
+        .search-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .search-box {
+            display: flex;
+            max-width: 600px;
+            flex: 1;
+        }
+        
+        .search-box input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            border: 2px solid var(--primary);
+            border-radius: 8px 0 0 8px;
+            font-family: inherit;
+        }
+        
+        .search-box button {
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .browse-btn {
+            background: var(--success);
+            color: white;
+        }
+        
+        .browse-btn:hover {
+            background: #0da271;
+        }
+        
+        .services-section {
+            margin-bottom: 2rem;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary-dark);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--accent);
+        }
+        
+        .services-slider {
+            display: flex;
+            overflow-x: auto;
+            gap: 1.5rem;
+            padding: 1rem 0;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary) var(--background);
+        }
+        
+        .services-slider::-webkit-scrollbar {
+            height: 8px;
+        }
+        
+        .services-slider::-webkit-scrollbar-track {
+            background: var(--background);
+            border-radius: 4px;
+        }
+        
+        .services-slider::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+        
+        .service-slide {
+            flex: 0 0 auto;
+            width: 280px;
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .service-slide:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-image {
+            height: 160px;
+            overflow: hidden;
+        }
+        
+        .service-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .service-slide:hover .service-image img {
+            transform: scale(1.05);
+        }
+        
+        .service-content {
+            padding: 1.5rem;
+        }
+        
+        .service-content h3 {
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        .service-content p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+        }
+        
+        .course-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+        }
+        
+        .course-duration, .course-level {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            color: var(--text-light);
+        }
+        
+        .registration-section {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+        
+        .form-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        
+        .form-panel {
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+        }
+        
+        .form-panel h3 {
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+        
+        .testimonials-section {
+            margin-bottom: 2rem;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .testimonial-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+        
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-left: 1rem;
+            background: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+        
+        .testimonial-info {
+            flex: 1;
+        }
+        
+        .testimonial-name {
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+        
+        .testimonial-role {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        .testimonial-rating {
+            color: var(--accent);
+        }
+        
+        .testimonial-text {
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        /* تذييل الصفحة */
+        footer {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: white;
+            padding: 3rem 2rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .footer-section h3 .toggle-icon {
+            display: none;
+            transition: var(--transition);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+        }
+        
+        /* وسائط متجاوبة */
+        @media (max-width: 768px) {
+            .top-nav {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+            
+            .top-nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .user-actions {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero-actions {
+                flex-direction: column;
+            }
+            
+            .form-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .search-container {
+                flex-direction: column;
+            }
+            
+            .search-box {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .search-box input {
+                border-radius: 8px;
+                margin-bottom: 0.5rem;
+            }
+            
+            .search-box button {
+                border-radius: 8px;
+            }
+            
+            .footer-section h3 .toggle-icon {
+                display: block;
+            }
+            
+            .footer-links {
+                display: none;
+            }
+            
+            .footer-links.show {
+                display: block;
+            }
+        }
+        
+        /* نمط النوافذ المنبثقة */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1rem;
+        }
+        
+        .modal-header h2 {
+            color: var(--primary-dark);
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+        
+        .modal-list {
+            list-style: none;
+        }
+        
+        .modal-list li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .modal-list li:last-child {
+            border-bottom: none;
+        }
+        
+        /* قسم صور الدورات */
+        .courses-section {
+            margin-bottom: 2rem;
+        }
+        
+        .courses-slider {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            height: 300px;
+        }
+        
+        .courses-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+        
+        .courses-slide.active {
+            opacity: 1;
+        }
+        
+        .courses-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .slide-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 1.5rem;
+        }
+        
+        .slide-content h3 {
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شريط التنقل العلوي -->
+    <nav class="top-nav">
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <span>EdPro</span>
+        </div>
+        
+        <div class="top-nav-menu">
+            <a href="#" class="home-link"><i class="fas fa-home"></i> الصفحة الرئيسة</a>
+            <a href="#" class="about-link" id="aboutPlatform"><i class="fas fa-info-circle"></i> عن المنصة</a>
+            <a href="section-title.html" class="courses-link"><i class="fas fa-book"></i> الدورات</a>
+            <li><a href="https://wa.me/966530661908" class="contact-link"><i class="fas fa-envelope"></i> اتصل بنا</a>
+        </div>
+        
+        <div class="user-actions">
+            <a href="https://t.me/Malaksade" target="_blank" class="btn btn-telegram"><i class="fab fa-telegram"></i> @Malaksade</a>
+            <a href="https://wa.me/966530661908" target="_blank" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> استفسر مجاناً</a>
+        </div>
+    </nav>
+
+    <!-- المحتوى -->
+    <div class="content">
+        <!-- قسم صور الدورات -->
+        <section class="courses-section">
+            <h2 class="section-title">الدورات الاحترافية المتاحة</h2>
+            
+            <div class="courses-slider">
+                <div class="courses-slide active">
+                    <img src="https://images.unsplash.com/photo-1568952433726-3896e3881c65?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="الرخصة الدولية لقيادة الحاسوب">
+                    <div class="slide-content">
+                        <h3>الرخصة الدولية لقيادة الحاسوب (ICDL)</h3>
+                        <p>احصل على شهادة معترف بها عالمياً في مهارات الحاسوب الأساسية</p>
+                    </div>
+                </div>
+                
+                <div class="courses-slide">
+                    <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="برمجة وتطوير الويب">
+                    <div class="slide-content">
+                        <h3>برمجة وتطوير الويب</h3>
+                        <p>تعلم كيفية بناء مواقع وتطبيقات ويب متكاملة من الصفر</p>
+                    </div>
+                </div>
+                
+                <div class="courses-slide">
+                    <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="إدارة المشاريع">
+                    <div class="slide-content">
+                        <h3>إدارة المشاريع الاحترافية (PMP)</h3>
+                        <p>إدارة المشاريع باحترافية وفق منهجيات عالمية معترف بها</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- قسم البطل -->
+        <section class="hero-section">
+            <h1>منصة EdPro للدورات الاحترافية</h1>
+            <p>طور مهاراتك وارتقِ بمستواك المهني مع دوراتنا الاحترافية المعتمدة والمدعومة بخبراء متخصصين</p>
+            <div class="hero-actions">
+                <a href="https://t.me/Malaksade" target="_blank" class="btn btn-telegram"><i class="fab fa-telegram"></i> التسجيل عبر التلجرام</a>
+                <a href="https://wa.me/966530661908" target="_blank" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> التسجيل عبر الواتساب</a>
+            </div>
+        </section>
+        
+        <!-- البحث عن الدورة -->
+        <section class="search-section">
+            <h2>ابحث عن الدورة المناسبة لك</h2>
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" placeholder="اكتب اسم الدورة...">
+                    <button class="btn btn-primary"><i class="fas fa-search"></i> بحث</button>
+                </div>
+                <button class="btn browse-btn" id="browseCourses"><i class="fas fa-book-open"></i> تصفح جميع الدورات</button>
+            </div>
+        </section>
+        
+        <!-- الدورات المتاحة -->
+        <section class="services-section">
+            <h2 class="section-title">الدورات المتاحة</h2>
+            
+            <div class="services-slider">
+                <div class="service-slide">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1568952433726-3896e3881c65?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="الرخصة الدولية لقيادة الحاسوب">
+                    </div>
+                    <div class="service-content">
+                        <h3>الرخصة الدولية لقيادة الحاسوب (ICDL)</h3>
+                        <p>شهادة معترف بها عالمياً في مهارات الحاسوب الأساسية</p>
+                        <div class="course-details">
+                            <span class="course-duration"><i class="far fa-clock"></i> 6 أسابيع</span>
+                            <span class="course-level"><i class="fas fa-signal"></i> مبتدئ</span>
+                        </div>
+                        <a href="https://wa.me/966530661908" target="_blank" class="btn btn-primary">سجل الآن</a>
+                    </div>
+                </div>
+                
+                <div class="service-slide">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="برمجة وتطوير الويب">
+                    </div>
+                    <div class="service-content">
+                        <h3>برمجة وتطوير الويب</h3>
+                        <p>تعلم كيفية بناء مواقع وتطبيقات ويب متكاملة من الصفر</p>
+                        <div class="course-details">
+                            <span class="course-duration"><i class="far fa-clock"></i> 12 أسبوع</span>
+                            <span class="course-level"><i class="fas fa-signal"></i> متقدم</span>
+                        </div>
+                        <a href="https://t.me/Malaksade" target="_blank" class="btn btn-primary">سجل الآن</a>
+                    </div>
+                </div>
+                
+                <div class="service-slide">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="إدارة المشاريع">
+                    </div>
+                    <div class="service-content">
+                        <h3>إدارة المشاريع الاحترافية (PMP)</h3>
+                        <p>إدارة المشاريع باحترافية وفق منهجيات عالمية معترف بها</p>
+                        <div class="course-details">
+                            <span class="course-duration"><i class="far fa-clock"></i> 8 أسابيع</span>
+                            <span class="course-level"><i class="fas fa-signal"></i> متوسط</span>
+                        </div>
+                        <a href="#" class="btn btn-primary">سجل الآن</a>
+                    </div>
+                </div>
+                
+                <div class="service-slide">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="التسويق الرقمي">
+                    </div>
+                    <div class="service-content">
+                        <h3>التسويق الرقمي</h3>
+                        <p>إتقان استراتيجيات التسويق الرقمي وتحسين محركات البحث</p>
+                        <div class="course-details">
+                            <span class="course-duration"><i class="far fa-clock"></i> 6 أسابيع</span>
+                            <span class="course-level"><i class="fas fa-signal"></i> متوسط</span>
+                        </div>
+                        <a href="#" class="btn btn-primary">سجل الآن</a>
+                    </div>
+                </div>
+                
+                <div class="service-slide">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1543286386-713bdd548da4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="تحليل البيانات">
+                    </div>
+                    <div class="service-content">
+                        <h3>تحليل البيانات</h3>
+                        <p>تعلم كيفية جمع وتحليل وتفسير البيانات لاتخاذ قرارات أفضل</p>
+                        <div class="course-details">
+                            <span class="course-duration"><i class="far fa-clock"></i> 10 أسابيع</span>
+                            <span class="course-level"><i class="fas fa-signal"></i> متقدم</span>
+                        </div>
+                        <a href="#" class="btn btn-primary">سجل الآن</a>
+                    </div>
+                </div>
+                
+                <div class="service-slide">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1546410531-bb4caa6b424d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="الذكاء الاصطناعي">
+                    </div>
+                    <div class="service-content">
+                        <h3>أساسيات الذكاء الاصطناعي</h3>
+                        <p>مدخل إلى عالم الذكاء الاصطناعي وتعلم الآلة</p>
+                        <div class="course-details">
+                            <span class="course-duration"><i class="far fa-clock"></i> 8 أسابيع</span>
+                            <span class="course-level"><i class="fas fa-signal"></i> متقدم</span>
+                        </div>
+                        <a href="#" class="btn btn-primary">سجل الآن</a>
+                    </div>
+                </div>
+                
+                <div class="service-slide">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1590402494610-2c7a0d599afd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="التصميم الجرافيكي">
+                    </div>
+                    <div class="service-content">
+                        <h3>التصميم الجرافيكي</h3>
+                        <p>إتقان أدوات التصميم الجرafيكي وإنشاء هويات بصرية متميزة</p>
+                        <div class="course-details">
+                            <span class="course-duration"><i class="far fa-clock"></i> 7 أسابيع</span>
+                            <span class="course-level"><i class="fas fa-signal"></i> مبتدئ</span>
+                        </div>
+                        <a href="#" class="btn btn-primary">سجل الآن</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- نموذج التسجيل -->
+        <section class="registration-section">
+            <h2 class="section-title">التسجيل في الدورة</h2>
+            
+            <div class="form-container">
+                <div class="form-panel">
+                    <h3>تسجيل الدخول</h3>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="email">البريد الإلكتروني</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">كلمة المرور</label>
+                            <input type="password" id="password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">تسجيل الدخول</button>
+                    </form>
+                </div>
+                
+                <div class="form-panel">
+                    <h3>إنشاء حساب جديد</h3>
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label for="fullname">الاسم الكامل</label>
+                            <input type="text" id="fullname" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="new-email">البريد الإلكتروني</label>
+                            <input type="email" id="new-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="new-password">كلمة المرور</label>
+                            <input type="password" id="new-password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="course">الدورة المطلوبة</label>
+                            <select id="course" required>
+                                <option value="">اختر الدورة</option>
+                                <option value="icdl">الرخصة الدولية لقيادة الحاسوب (ICDL)</option>
+                                <option value="web">برمجة وتطوير الويب</option>
+                                <option value="pmp">إدارة المشاريع الاحترافية (PMP)</option>
+                                <option value="marketing">التسويق الرقمي</option>
+                                <option value="data">تحليل البيانات</option>
+                                <option value="ai">أساسيات الذكاء الاصطناعي</option>
+                                <option value="design">التصميم الجرافيكي</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">إنشاء حساب</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+        
+        <!-- آراء العملاء -->
+        <section class="testimonials-section">
+            <h2 class="section-title">آراء المتدربين عن دوراتنا</h2>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="testimonial-info">
+                            <div class="testimonial-name">أحمد السعدي</div>
+                            <div class="testimonial-role">متدرب في دورة ICDL</div>
+                        </div>
+                    </div>
+                    <div class="testimonial-rating">★★★★★</div>
+                    <div class="testimonial-text">
+                        الدورة غيرت مستوى تعاملي مع الحاسوب بشكل ملحوظ، أصبحت أكثر ثقة في مهاراتي، والمعلمون متعاونون جداً.
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="testimonial-info">
+                            <div class="testimonial-name">فاطمة العلي</div>
+                            <div class="testimonial-role">متدربة في دورة البرمجة</div>
+                        </div>
+                    </div>
+                    <div class="testimonial-rating">★★★★★</div>
+                    <div class="testimonial-text">
+                        كنت أعاني من فهم أساسيات البرمجة، ولكن بعد الانضمام للدورة أصبحت قادرة على إنشاء مواقع ويب. شكراً لكم على الجهد الرائع.
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="testimonial-info">
+                            <div class="testimonial-name">محمد الحربي</div>
+                            <div class="testimonial-role">متدرب في دورة إدارة المشاريع</div>
+                        </div>
+                    </div>
+                    <div class="testimonial-rating">★★★★☆</div>
+                    <div class="testimonial-text">
+                        الدورة ممتازة جداً والمحتوى غني، استفدت كثيراً في مجال إدارة المشاريع وأصبحت أكثر كفاءة في عملي.
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- تذييل الصفحة -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>عن EdPro</h3>
+                <p>منصة تعليمية متخصصة في تقديم دورات احترافية معتمدة، نساعد المتدربين على تطوير مهاراتهم وزيادة فرصهم الوظيفية.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3 id="coursesToggle">الدورات المتاحة <i class="fas fa-chevron-down toggle-icon"></i></h3>
+                <ul class="footer-links" id="coursesList">
+                    <li><a href="#"><i class="fas fa-desktop"></i> الرخصة الدولية لقيادة الحاسوب</a></li>
+                    <li><a href="#"><i class="fas fa-code"></i> برمجة وتطوير الويب</a></li>
+                    <li><a href="#"><i class="fas fa-tasks"></i> إدارة المشاريع الاحترافية</a></li>
+                    <li><a href="#"><i class="fas fa-chart-line"></i> التسويق الرقمي</a></li>
+                    <li><a href="#"><i class="fas fa-database"></i> تحليل البيانات</a></li>
+                    <li><a href="#"><i class="fas fa-robot"></i> الذكاء الاصطناعي</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3 id="trainersToggle">المدربون <i class="fas fa-chevron-down toggle-icon"></i></h3>
+                <ul class="footer-links" id="trainersList">
+                    <li><a href="#"><i class="fas fa-user-tie"></i> أ. أحمد السعدي - الرخصة الدولية</a></li>
+                    <li><a href="#"><i class="fas fa-user-tie"></i> أ. محمد الحربي - برمجة الويب</a></li>
+                    <li><a href="#"><i class="fas fa-user-tie"></i> أ. سعيد العتيبي - إدارة المشاريع</a></li>
+                    <li><a href="#"><i class="fas fa-user-graduate"></i> م. فاطمة العلي - التسويق الرقمي</a></li>
+                    <li><a href="#"><i class="fas fa-user-graduate"></i> م. سارة النجيدي - تحليل البيانات</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3 id="faqToggle">الأسئلة الشائعة <i class="fas fa-chevron-down toggle-icon"></i></h3>
+                <ul class="footer-links" id="faqList">
+                    <li><a href="#"><i class="fas fa-question-circle"></i> كيف يمكنني التسجيل في الدورة؟</a></li>
+                    <li><a href="#"><i class="fas fa-question-circle"></i> ما هي طرق الدفع المتاحة؟</a></li>
+                    <li><a href="#"><i class="fas fa-question-circle"></i> هل الشهادات معتمدة؟</a></li>
+                    <li><a href="#"><i class="fas fa-question-circle"></i> ما هي أوقات الدروس المتاحة؟</a></li>
+                    <li><a href="#"><i class="fas fa-question-circle"></i> هل يمكنني الحصول على محتوى الدورة بعد انتهائها؟</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>التواصل معنا</h3>
+                <ul class="footer-links">
+                    <li><a href="https://wa.me/966530661908" target="_blank"><i class="fab fa-whatsapp"></i> واتساب: 0530661908</a></li>
+                    <li><a href="https://t.me/Malaksade" target="_blank"><i class="fab fa-telegram"></i> تيليجرام: @Malaksade</a></li>
+                    <li><a href="mailto:info@edpro.com"><i class="fas fa-envelope"></i> info@edpro.com</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>© 2023 EdPro. جميع الحقوق محفوظة. | منصة الدورات الاحترافية</p>
+        </div>
+    </footer>
+
+    <!-- نافذة الدورات -->
+    <div class="modal" id="coursesModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>جميع الدورات المتاحة</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <ul class="modal-list">
+                <li>الرخصة الدولية لقيادة الحاسوب (ICDL) - 6 أسابيع</li>
+                <li>برمجة وتطوير الويب - 12 أسبوع</li>
+                <li>إدارة المشاريع الاحترافية (PMP) - 8 أسابيع</li>
+                <li>التسويق الرقمي - 6 أسابيع</li>
+                <li>تحليل البيانات - 10 أسابيع</li>
+                <li>أساسيات الذكاء الاصطناعي - 8 أسابيع</li>
+                <li>التصميم الجرافيكي - 7 أسابيع</li>
+                <li>التجارة الإلكترونية - 5 أسابيع</li>
+                <li>الأمن السيبراني - 9 أسابيع</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- نافذة عن المنصة -->
+    <div class="modal" id="aboutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>عن منصة EdPro</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <p>منصة EdPro هي منصة تعليمية إلكترونية متكاملة تهدف إلى تقديم دورات احترافية معتمدة للمهتمين بتطوير مهاراتهم وزيادة فرصهم الوظيفية. نحن نقدم:</p>
+            <ul class="modal-list">
+                <li>دورات احترافية معتمدة من جهات عالمية</li>
+                <li>مدربون مؤهلون وذوو خبرة عملية</li>
+                <li>مناهج عملية تركز على التطبيق العملي</li>
+                <li>بيئة تعليمية تفاعلية عبر الإنترنت</li>
+                <li>شهادات معتمدة مع نهاية كل دورة</li>
+            </ul>
+            <p>نسعى في EdPro لتمكين الأفراد والمؤسسات من خلال تقديم برامج تدريبية عالية الجودة تلبي احتياجات سوق العمل.</p>
+        </div>
+    </div>
+
+    <script>
+        // كود JavaScript للتفاعلية
+        document.addEventListener('DOMContentLoaded', function() {
+            // معالجة إرسال النماذج
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('تم تسجيل الدخول بنجاح! سيتم توجيهك إلى لوحة التحكم.');
+                this.reset();
+            });
+            
+            document.getElementById('registerForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('تم إنشاء حسابك بنجاح! سيتم التواصل معك لتأكيد التسجيل.');
+                this.reset();
+            });
+            
+            // تأثير التمرير للصور
+            const serviceSlides = document.querySelectorAll('.service-slide');
+            
+            serviceSlides.forEach(slide => {
+                slide.addEventListener('mouseenter', function() {
+                    this.querySelector('img').style.transform = 'scale(1.1)';
+                });
+                
+                slide.addEventListener('mouseleave', function() {
+                    this.querySelector('img').style.transform = 'scale(1)';
+                });
+            });
+            
+            // سحب تلقائي لصور الدورات كل 3 ثوان
+            const coursesSlides = document.querySelectorAll('.courses-slide');
+            let currentSlide = 0;
+            
+            function showSlide(index) {
+                coursesSlides.forEach(slide => slide.classList.remove('active'));
+                coursesSlides[index].classList.add('active');
+            }
+            
+            function nextSlide() {
+                currentSlide = (currentSlide + 1) % coursesSlides.length;
+                showSlide(currentSlide);
+            }
+            
+            setInterval(nextSlide, 3000);
+            
+            // فتح نافذة الدورات
+            document.getElementById('browseCourses').addEventListener('click', function() {
+                document.getElementById('coursesModal').style.display = 'flex';
+            });
+            
+            // فتح نافذة عن المنصة
+            document.getElementById('aboutPlatform').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('aboutModal').style.display = 'flex';
+            });
+            
+            // إغلاق النوافذ
+            document.querySelectorAll('.close-modal').forEach(button => {
+                button.addEventListener('click', function() {
+                    this.closest('.modal').style.display = 'none';
+                });
+            });
+            
+            // إغلاق النافذة عند النقر خارج المحتوى
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        this.style.display = 'none';
+                    }
+                });
+            });
+            
+            // تفعيل القوائم في الفوتر للجوال
+            if (window.innerWidth <= 768) {
+                document.getElementById('coursesToggle').addEventListener('click', function() {
+                    document.getElementById('coursesList').classList.toggle('show');
+                });
+                
+                document.getElementById('trainersToggle').addEventListener('click', function() {
+                    document.getElementById('trainersList').classList.toggle('show');
+                });
+                
+                document.getElementById('faqToggle').addEventListener('click', function() {
+                    document.getElementById('faqList').classList.toggle('show');
+                });
+            }
+            
+            // محاكاة تحميل الصفحة
+            console.log('تم تحميل منصة EdPro للدورات الاحترافية بنجاح!');
+        });
+    </script>
+
+</body>
+</html>

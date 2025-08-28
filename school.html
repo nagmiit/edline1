@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EdLine - منصة طلاب المدارس</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="school.css">
+</head>
+<body>
+
+    <!-- شريط التنقل العلوي -->
+    <nav class="top-nav">
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <span>EdLine</span>
+        </div>
+        
+        <div class="top-nav-menu">
+            <a href="#" class="home-link"><i class="fas fa-home"></i> الصفحة الرئيسة</a>
+            <a href="#" class="about-link" id="aboutPlatform"><i class="fas fa-info-circle"></i> عن المنصة</a>
+        </div>
+        
+        <div class="user-actions">
+            <a href="https://t.me/Malaksade" target="_blank" class="btn btn-telegram"><i class="fab fa-telegram"></i> @Malaksade</a>
+            <a href="https://wa.me/966530661908" target="_blank" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> استفسر مجاناً</a>
+        </div>
+    </nav>
+
+    <!-- المحتوى -->
+    <div class="content">
+        <!-- قسم صور الطلاب -->
+        <section class="students-section">
+            <h2 class="section-title">تعليم الطلاب الخليجيين أونلاين</h2>
+            
+            <div class="students-slider">
+                <div class="students-slide active">
+                    <img src="https://images.unsplash.com/photo-1584697964358-3e14ca57658b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="طلاب يدرسون أونلاين">
+                    <div class="slide-content">
+                        <h3>تعليم تفاعلي عن بعد</h3>
+                        <p>دروس مباشرة تفاعلية تناسب جميع الأعمار</p>
+                    </div>
+                </div>
+                
+                <div class="students-slide">
+                    <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="معلم يشرح للطلاب">
+                    <div class="slide-content">
+                        <h3>معلمون متخصصون</h3>
+                        <p>أفضل المعلمين المؤهلين لتدريس الطلاب الخليجيين</p>
+                    </div>
+                </div>
+                
+                <div class="students-slide">
+                    <img src="https://images.unsplash.com/photo-1582582494705-f8ce0b0c24f0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="منصة التعلم الإلكتروني">
+                    <div class="slide-content">
+                        <h3>منصة سهلة الاستخدام</h3>
+                        <p>واجهة بسيطة وسهلة الاستخدام للطلاب الصغار</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- قسم البطل -->
+        <section class="hero-section">
+            <h1>منصة EdLine لطلاب المدارس</h1>
+            <p>نساعد ابنك على اجتياز المرحلة الدراسية بثقة مع شروحات مميزة ودروس تفاعلية تلبي جميع احتياجاته التعليمية</p>
+            <div class="hero-actions">
+                <a href="https://t.me/Malaksade" target="_blank" class="btn btn-telegram"><i class="fab fa-telegram"></i> التسجيل عبر التلجرام</a>
+                <a href="https://wa.me/966530661908" target="_blank" class="btn btn-whatsapp"><i class="fab fa-whatsapp"></i> التسجيل عبر الواتساب</a>
+            </div>
+        </section>
+        
+        <!-- البحث عن المادة -->
+        <section class="search-section">
+            <h2>ابحث عن المادة الدراسية</h2>
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" placeholder="اكتب اسم المادة...">
+                    <button class="btn btn-primary"><i class="fas fa-search"></i> بحث</button>
+                </div>
+                <button class="btn browse-btn" id="browseSubjects"><i class="fas fa-book-open"></i> تصفح المواد</button>
+            </div>
+        </section>
+        
+        <!-- خدمات أخرى -->
+        <section class="services-section">
+            <h2 class="section-title">خدماتنا الإضافية</h2>
+            
+            <div class="services-slider">
+                <div class="service-slide">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1519733777a7e8fc167bae7f10c5c5c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="القرآن الكريم">
+                    </div>
+                    <div class="service-content">
+                        <h3>القرآن الكريم</h3>
+                        <p>تعليم القرآن الكريم وتلاوته بشكل صحيح مع معلمين متخصصين</p>
+                        <a href="https://wa.me/966530661908" target="_blank" class="btn btn-primary">تعرف أكثر</a>
+                    </div>
+                </div>
+                
+                <div class="service-slide">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1604342207601-55ff5f1e5c3b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="التجويد">
+                    </div>
+                    <div class="service-content">
+                        <h3>التجويد</h3>
+                        <p>تعليم أحكام التجويد بشكل مبسط يناسب جميع الأعمار</p>
+                        <a href="https://t.me/Malaksade" target="_blank" class="btn btn-primary">تعرف أكثر</a>
+                    </div>
+                </div>
+                
+                <div class="service-slide">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="اللغة العربية">
+                    </div>
+                    <div class="service-content">
+                        <h3>اللغة العربية</h3>
+                        <p>شرح قواعد اللغة العربية وأساليبها لجميع الصفوف الدراسية</p>
+                        <a href="#" class="btn btn-primary">تعرف أكثر</a>
+                    </div>
+                </div>
+                
+                <div class="service-slide">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="اللغة الإنجليزية">
+                    </div>
+                    <div class="service-content">
+                        <h3>اللغة الإنجليزية</h3>
+                        <p>تعلم الإنجليزية بطريقة تفاعلية تناسب طلاب المدارس</p>
+                        <a href="#" class="btn btn-primary">تعرف أكثر</a>
+                    </div>
+                </div>
+                
+                <div class="service-slide">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="الرياضيات">
+                    </div>
+                    <div class="service-content">
+                        <h3>الرياضيات</h3>
+                        <p>شرح مبسط لجميع مواضيع الرياضيات لجميع الصفوف</p>
+                        <a href="#" class="btn btn-primary">تعرف أكثر</a>
+                    </div>
+                </div>
+                
+                <div class="service-slide">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="العلوم">
+                    </div>
+                    <div class="service-content">
+                        <h3>العلوم</h3>
+                        <p>تجارب وأنشطة تفاعلية لفهم مفاهيم العلوم بشكل أعمق</p>
+                        <a href="#" class="btn btn-primary">تعرف أكثر</a>
+                    </div>
+                </div>
+                
+                <div class="service-slide">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1596496050827-829aee85c946?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="الدراسات الاجتماعية">
+                    </div>
+                    <div class="service-content">
+                        <h3>الدراسات الاجتماعية</h3>
+                        <p>فهم التاريخ والجغرافيا والتربية الوطنية بطرق شيقة</p>
+                        <a href="#" class="btn btn-primary">تعرف أكثر</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- نموذج التسجيل -->
+        <section class="registration-section">
+            <h2 class="section-title">التسجيل في المنصة</h2>
+            
+            <div class="form-container">
+                <div class="form-panel">
+                    <h3>تسجيل الدخول</h3>
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label for="email">البريد الإلكتروني</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">كلمة المرور</label>
+                            <input type="password" id="password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">تسجيل الدخول</button>
+                    </form>
+                </div>
+                
+                <div class="form-panel">
+                    <h3>إنشاء حساب جديد</h3>
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label for="fullname">الاسم الكامل</label>
+                            <input type="text" id="fullname" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="new-email">البريد الإلكتروني</label>
+                            <input type="email" id="new-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="new-password">كلمة المرور</label>
+                            <input type="password" id="new-password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="grade">الصف الدراسي</label>
+                            <input type="text" id="grade" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">إنشاء حساب</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+        
+        <!-- آراء العملاء -->
+        <section class="testimonials-section">
+            <h2 class="section-title">آراء آباء الطلاب عن المنصة</h2>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="testimonial-info">
+                            <div class="testimonial-name">أحمد السعدي</div>
+                            <div class="testimonial-role">والد طالب في الصف الخامس</div>
+                        </div>
+                    </div>
+                    <div class="testimonial-rating">★★★★★</div>
+                    <div class="testimonial-text">
+                        المنصة غيرت مستوى ابني بشكل ملحوظ، أصبح أكثر ثقة في فهم المواد الدراسية، والمعلمون متعاونون جداً.
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="testimonial-info">
+                            <div class="testimonial-name">فاطمة العلي</div>
+                            <div class="testimonial-role">والدة طالبة في الصف الثالث</div>
+                        </div>
+                    </div>
+                    <div class="testimonial-rating">★★★★★</div>
+                    <div class="testimonial-text">
+                        ابنتي كانت تعاني من مادة الرياضيات، ولكن بعد الانضمام للمنصة أصبحت من المتفوقات. شكراً لكم على الجهد الرائع.
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="testimonial-info">
+                            <div class="testimonial-name">محمد الحربي</div>
+                            <div class="testimonial-role">والد طالب في الصف السادس</div>
+                        </div>
+                    </div>
+                    <div class="testimonial-rating">★★★★☆</div>
+                    <div class="testimonial-text">
+                        الخدمة جيدة جداً والأسعار مناسبة، ابني تحسن في مادة اللغة الإنجليزية بشكل ملحوظ خلال شهرين فقط.
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- تذييل الصفحة -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>عن EdLine</h3>
+                <p>منصة تعليمية متخصصة في تقديم شروحات ودروس لطلاب المدارس بجميع المراحل، نساعد الطلاب على فهم المواد الدراسية وتحسين مستواهم الأكاديمي.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3 id="subjectsToggle">المواد الدراسية <i class="fas fa-chevron-down toggle-icon"></i></h3>
+                <ul class="footer-links" id="subjectsList">
+                    <li><a href="#"><i class="fas fa-book"></i> اللغة العربية</a></li>
+                    <li><a href="#"><i class="fas fa-language"></i> اللغة الإنجليزية</a></li>
+                    <li><a href="#"><i class="fas fa-calculator"></i> الرياضيات</a></li>
+                    <li><a href="#"><i class="fas fa-flask"></i> العلوم</a></li>
+                    <li><a href="#"><i class="fas fa-globe-asia"></i> الدراسات الاجتماعية</a></li>
+                    <li><a href="#"><i class="fas fa-quran"></i> التربية الإسلامية</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3 id="teachersToggle">المعلمون <i class="fas fa-chevron-down toggle-icon"></i></h3>
+                <ul class="footer-links" id="teachersList">
+                    <li><a href="#"><i class="fas fa-user-tie"></i> أ. أحمد السعدي - اللغة العربية</a></li>
+                    <li><a href="#"><i class="fas fa-user-tie"></i> أ. محمد الحربي - الرياضيات</a></li>
+                    <li><a href="#"><i class="fas fa-user-tie"></i> أ. سعيد العتيبي - العلوم</a></li>
+                    <li><a href="#"><i class="fas fa-user-graduate"></i> م. فاطمة العلي - اللغة الإنجليزية</a></li>
+                    <li><a href="#"><i class="fas fa-user-graduate"></i> م. سارة النجيدي - الدراسات الاجتماعية</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3 id="faqToggle">الأسئلة الشائعة <i class="fas fa-chevron-down toggle-icon"></i></h3>
+                <ul class="footer-links" id="faqList">
+                    <li><a href="#"><i class="fas fa-question-circle"></i> كيف يمكنني التسجيل في المنصة؟</a></li>
+                    <li><a href="#"><i class="fas fa-question-circle"></i> ما هي طرق الدفع المتاحة؟</a></li>
+                    <li><a href="#"><i class="fas fa-question-circle"></i> كيف يمكنني التواصل مع المعلم؟</a></li>
+                    <li><a href="#"><i class="fas fa-question-circle"></i> ما هي أوقات الدروس المتاحة?</a></li>
+                    <li><a href="#"><i class="fas fa-question-circle"></i> هل يمكنني تغيير المعلم إذا لم يناسب ابني؟</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>التواصل معنا</h3>
+                <ul class="footer-links">
+                    <li><a href="https://wa.me/966530661908" target="_blank"><i class="fab fa-whatsapp"></i> واتساب: 0530661908</a></li>
+                    <li><a href="https://t.me/Malaksade" target="_blank"><i class="fab fa-telegram"></i> تيليجرام: @Malaksade</a></li>
+                    <li><a href="mailto:info@edline.com"><i class="fas fa-envelope"></i> info@edline.com</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>© 2023 EdLine. جميع الحقوق محفوظة. | منصة تعليمية لطلاب المدارس</p>
+        </div>
+    </footer>
+
+    <!-- نافذة المواد الدراسية -->
+    <div class="modal" id="subjectsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>المواد الدراسية</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <ul class="modal-list">
+                <li>اللغة العربية</li>
+                <li>اللغة الإنجليزية</li>
+                <li>الرياضيات</li>
+                <li>العلوم</li>
+                <li>الدراسات الاجتماعية</li>
+                <li>التربية الإسلامية</li>
+                <li>الحاسب الآلي</li>
+                <li>التربية الفنية</li>
+                <li>التربية البدنية</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- نافذة عن المنصة -->
+    <div class="modal" id="aboutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>عن منصة EdLine</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <p>منصة EdLine هي منصة تعليمية إلكترونية متكاملة تهدف إلى تقديم خدمات تعليمية عالية الجودة لطلاب المدارس في دول الخليج العربي. نحن نقدم:</p>
+            <ul class="modal-list">
+                <li>دروس مباشرة تفاعلية عبر الإنترنت</li>
+                <li>معلمون مؤهلون وذوو خبرة</li>
+                <li>مناهج دراسية متوافقة مع أنظمة التعليم الخليجية</li>
+                <li>بيئة تعليمية آمنة وسهلة الاستخدام</li>
+                <li>أسعار تنافسية وخطة دفع مرنة</li>
+            </ul>
+            <p>نسعى في EdLine لتحسين المستوى الأكاديمي للطلاب ومساعدتهم على تحقيق التفوق الدراسي.</p>
+        </div>
+    </div>
+
+    <script src="school.js"></script>
+</body>
+</html>
